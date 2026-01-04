@@ -1,0 +1,15 @@
+server:
+  port: 8093  #端口
+  tomcat:
+    uri-encoding: UTF-8   #服务编码
+spring:
+  profiles:
+    active: local
+  application:
+    name: data-service
+tj:
+  jdbc:
+    database: tj_data
+  auth:
+    resource:
+      enable: true

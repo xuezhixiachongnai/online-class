@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.jh.authsdk.resource.config.ResourceInterceptorConfiguration, \
+  com.jh.authsdk.resource.config.FeignRelayUserAutoConfiguration

@@ -1,0 +1,52 @@
+#spring:
+#  datasource:
+#    username: root
+#    password: itcast321bca
+#    url: jdbc:mysql://192.168.150.101:3306/tj_media?serverTimezone=Asia/Shanghai&useSSL=false&characterEncoding=utf8
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#  data:
+#    redis:
+#      host: 192.168.150.101
+#      port: 6379
+#      password: 123321
+#  cloud:
+#    nacos:
+#      server-addr: localhost:8848 # nacos注册中心
+#      username: nacos
+#      password: nacos
+#  config:
+#    import:
+#      - nacos:${spring.application.name}.yaml # 导入本服务的配置
+##       - nacos:shared-spring.yaml # 共享spring配置
+##       - nacos:shared-redis.yaml # 共享redis配置
+##       - nacos:shared-mybatis.yaml # 共享mybatis配置
+##       - nacos:shared-logs.yaml # 共享日志配置
+##       - nacos:shared-feign.yaml # 共享feign配置
+#logging:
+#  level:
+#    com.tianji: debug
+spring:
+  cloud:
+    nacos:
+      server-addr: localhost:8848 # nacos注册中心
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: localhost:8848
+        namespace: ed3bce02-9990-48fc-8c80-475551958fbf
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: ed3bce02-9990-48fc-8c80-475551958fbf
+        file-extension: yaml
+  config:
+    import:
+      - nacos:${spring.application.name}.yaml # 导入本服务的配置
+      - nacos:shared-spring.yaml?group=SHARED_GROUP # 共享spring配置
+      - nacos:shared-redis.yaml?group=SHARED_GROUP # 共享redis配置
+      - nacos:shared-mybatis.yaml?group=SHARED_GROUP # 共享mybatis配置
+      - nacos:shared-logs.yaml?group=SHARED_GROUP # 共享日志配置
+      - nacos:shared-feign.yaml?group=SHARED_GROUP # 共享feign配置
+logging:
+  level:
+    com.tianji: debug

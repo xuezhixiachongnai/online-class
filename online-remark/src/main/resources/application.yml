@@ -1,0 +1,15 @@
+server:
+  port: 8091  #端口
+  tomcat:
+    uri-encoding: UTF-8   #服务编码
+spring:
+  profiles:
+    active: local
+  application:
+    name: remark-service
+tj:
+  jdbc:
+    database: tj_remark
+  auth:
+    resource:
+      enable: true # 登录拦截功能

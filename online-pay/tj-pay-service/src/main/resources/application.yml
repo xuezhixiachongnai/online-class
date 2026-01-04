@@ -1,0 +1,17 @@
+server:
+  port: 8087  #端口
+  tomcat:
+    uri-encoding: UTF-8   #服务编码
+  error:
+    include-message: always #返回的响应体带上message
+spring:
+  profiles:
+    active: local
+  application:
+    name: pay-service
+tj:
+  jdbc:
+    database: tj_pay
+pay:
+  notifyHost: https://6b9f16dd.r2.cpolar.top/ps
+

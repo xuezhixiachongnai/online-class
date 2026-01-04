@@ -1,0 +1,24 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: localhost:8848 # nacos注册中心
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: localhost:8848
+        namespace: ed3bce02-9990-48fc-8c80-475551958fbf
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: ed3bce02-9990-48fc-8c80-475551958fbf
+        file-extension: yaml
+  config:
+    import:
+      - nacos:${spring.application.name}.yaml
+      - nacos:shared-spring.yaml?group=SHARED_GROUP
+      - nacos:shared-redis.yaml?group=SHARED_GROUP
+      - nacos:shared-mybatis.yaml?group=SHARED_GROUP
+      - nacos:shared-logs.yaml?group=SHARED_GROUP
+logging:
+  level:
+    com.tianji: debug
